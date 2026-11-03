@@ -257,3 +257,43 @@ const FONT_PAIRS = [
     href: "family=Syne:wght@400..800&family=Manrope:wght@300..800"
   }
 ];
+
+// Film and video work, shown in the screening room on portfolio.html.
+// Files live in assets/video: <id>.mp4 plus a <id>.jpg poster frame.
+const FILM_GROUPS = [
+  {
+    id: "narrative",
+    title: "Narrative short film",
+    intro: [
+      "A narrative short film written, developed, and produced during my academic studies in film and television production. This project showcases my skills in screenwriting, narrative development, visual storytelling, directing, and post-production editing.",
+      "From translating the script into a visual story to making creative decisions behind the camera and shaping the final edit, this production allowed me to apply my understanding of the filmmaking process and bring an original story from the page to the screen."
+    ]
+  },
+  {
+    id: "documentary",
+    title: "Video production: interview and documentary projects",
+    intro: [
+      "A collection of interview-style and documentary video projects created during my academic studies in film and television production. These projects provided hands-on experience in developing story concepts, conducting interviews, capturing authentic footage, and translating real-life experiences into visual stories.",
+      "Through these productions, I explored the fundamentals of documentary storytelling, camera operation, shot composition, lighting, audio recording, B-roll, and post-production editing. Each project strengthened my technical skills while developing my ability to tell meaningful stories through video."
+    ]
+  },
+  {
+    id: "audio",
+    title: "Audio storytelling project: Setting the scene",
+    intro: [
+      "Find a video clip that captures your interest and use it as the visual foundation for an original audio experience. Strip the clip of all its original audio and create your own audio to accompany the footage. Through dialogue, narration, music, ambient sounds, and sound effects, bring the visuals to life and communicate the story unfolding on screen.",
+      "Your challenge is to use sound intentionally to establish the atmosphere, capture the emotion, and enhance the storytelling of the visual footage."
+    ],
+    note: "Every sound in these clips is mine. Turn your sound on."
+  }
+];
+
+const FILMS = [
+  { id: "reflections-in-the-garden", group: "narrative", title: "Reflections in the Garden", kind: "Narrative short film", length: "2:44", credit: "Screenplay by Jade Dickerson" },
+  { id: "dazzling-diamonds", group: "documentary", title: "Dazzling Diamonds", kind: "Documentary", length: "8:40" },
+  { id: "through-the-lens", group: "documentary", title: "Through the Lens", kind: "Documentary short", length: "1:56" },
+  { id: "interview-project", group: "documentary", title: "Interview Project", kind: "A-roll interview with Shelton Dickerson", length: "5:24" },
+  { id: "audio-transformers", group: "audio", title: "Transformers", kind: "Original sound design", length: "2:05" },
+  { id: "audio-incredibles-2", group: "audio", title: "The Incredibles II", kind: "Original sound design: Jack-Jack vs. the raccoon", length: "1:05" },
+  { id: "audio-wall-e", group: "audio", title: "WALL-E", kind: "Original sound design: the opening", length: "1:24" }
+];

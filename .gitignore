@@ -1,3 +1,8 @@
 .DS_Store
 *.log
 node_modules/
+
+# Original video masters (about 1 GB). The site uses compressed copies in assets/video.
+Audio Projects/
+Narrative Short Film/
+Video Production Interview & Documentary Projects/

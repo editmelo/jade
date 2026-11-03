@@ -608,6 +608,110 @@ function initPortfolio() {
   fromHash();
 }
 
+/* ---------- film and video: the screening room ---------- */
+const PLAY_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M26 20 L46 32 L26 44 Z"/></svg>`;
+const SOUND_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>`;
+
+function filmCard(f, feature = false) {
+  const sound = f.group === "audio";
+  return `
+    <li${feature ? ' class="feature"' : ""}>
+      <button class="film-card" type="button" data-film="${f.id}" aria-haspopup="dialog" aria-label="Watch ${f.title}">
+        <span class="film-frame">
+          <img src="assets/video/${f.id}.jpg" alt="" loading="lazy" width="1280" height="720">
+          <span class="play">${PLAY_ICON}</span>
+          ${sound ? `<span class="film-sound">${SOUND_ICON}Sound on</span>` : ""}
+          <span class="film-length">${f.length}</span>
+        </span>
+        <span class="film-title">${f.title}</span>
+        <span class="film-kind">${f.kind}</span>
+      </button>
+    </li>`;
+}
+
+function initFilms() {
+  const root = $("#film-groups");
+  if (!root) return;
+  const theater = $("#theater");
+
+  root.innerHTML = FILM_GROUPS.map((g) => {
+    const films = FILMS.filter((f) => f.group === g.id);
+    const intro = `
+      <div class="film-intro">
+        <h3>${g.title}</h3>
+        ${g.intro.map((p) => `<p>${p}</p>`).join("")}
+        ${g.note ? `<p class="film-note">${SOUND_ICON}${g.note}</p>` : ""}
+      </div>`;
+    // a single film gets the big feature layout beside its description
+    if (films.length === 1) {
+      return `<div class="film-group solo" id="film-${g.id}">${intro}<ul class="film-grid">${filmCard(films[0], true)}</ul></div>`;
+    }
+    return `<div class="film-group" id="film-${g.id}">${intro}<ul class="film-grid">${films.map((f) => filmCard(f)).join("")}</ul></div>`;
+  }).join("");
+
+  function play(id) {
+    const f = FILMS.find((x) => x.id === id);
+    if (!f) return;
+    const group = FILM_GROUPS.find((g) => g.id === f.group);
+    theater.innerHTML = `
+      <div class="theater-inner">
+        <button class="dialog-close" type="button" aria-label="Close">×</button>
+        <div class="screen">
+          <video controls playsinline preload="auto" poster="assets/video/${f.id}.jpg" aria-label="${f.title}">
+            <source src="assets/video/${f.id}.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="theater-meta">
+          <h2 id="theater-title">${f.title}</h2>
+          <span class="theater-length">${f.length}</span>
+          <p>${f.kind}${f.credit ? `. ${f.credit}` : ""}</p>
+          <p class="theater-group">${group.title}</p>
+        </div>
+      </div>`;
+    if (!theater.open) theater.showModal();
+    $(".dialog-close", theater).addEventListener("click", () => theater.close());
+    // browsers may block sound-on autoplay; the controls are right there if so
+    $("video", theater).play().catch(() => {});
+  }
+
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-film]");
+    if (b) {
+      play(b.dataset.film);
+      history.replaceState(null, "", `#watch-${b.dataset.film}`);
+    }
+  });
+  theater.addEventListener("close", () => {
+    // stop playback and the download when the theater closes
+    const v = $("video", theater);
+    if (v) {
+      v.pause();
+      v.removeAttribute("src");
+      $$("source", v).forEach((s) => s.remove());
+      v.load();
+    }
+    if (location.hash.startsWith("#watch-")) history.replaceState(null, "", location.pathname + location.search);
+  });
+
+  const fromHash = () => {
+    if (location.hash.startsWith("#watch-")) play(location.hash.slice(7));
+  };
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+}
+
+// The Color Jade Productions page shows a few films that open on the portfolio page.
+function initFilmTeaser() {
+  const list = $("#film-teaser");
+  if (!list) return;
+  const picks = ["reflections-in-the-garden", "dazzling-diamonds", "audio-wall-e"];
+  list.innerHTML = picks.map((id) => filmCard(FILMS.find((f) => f.id === id))).join("");
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-film]");
+    if (b) goTo(`portfolio.html#watch-${b.dataset.film}`, e.clientX, e.clientY);
+  });
+}
+
 /* ---------- who I work with ---------- */
 function initPeople() {
   const list = $("#people-list");
@@ -849,6 +953,8 @@ initClients();
 initPeopleTeaser();
 decorate();
 initPortfolio();
+initFilms();
+initFilmTeaser();
 initPeople();
 initTimeline();
 initSleep();

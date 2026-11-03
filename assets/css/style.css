@@ -518,6 +518,82 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .tags a:hover { background: var(--black); color: var(--white); }
 .note { background: var(--paper); border-left: 3px solid var(--peacock); padding: 14px 18px; margin: 24px 0 0; }
 
+/* ---------- film and video: the screening room ---------- */
+.film-group { padding: clamp(36px, 5vw, 64px) 0; border-top: 1px solid rgba(255,255,255,.16); }
+.film-group:first-child { border-top: 0; padding-top: 0; }
+.film-group:not(.solo) .film-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; margin-bottom: 32px; }
+.film-group:not(.solo) .film-intro h3 { grid-row: span 3; }
+.film-intro h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 14px; max-width: 18ch; }
+.film-intro p { color: rgba(255,255,255,.74); font-size: 1.02rem; margin-bottom: .8em; }
+.film-note { display: flex; align-items: center; gap: 10px; color: var(--peacock) !important; font-weight: 500; }
+.film-note svg { width: 22px; height: 22px; flex: none; }
+.film-group.solo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.film-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.film-group.solo .film-grid { grid-template-columns: 1fr; }
+/* on wide screens the featured film sits left of its description */
+@media (min-width: 901px) {
+  .film-group.solo .film-grid { grid-column: 1; grid-row: 1; }
+  .film-group.solo .film-intro { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 900px) {
+  .film-group:not(.solo) .film-intro, .film-group.solo { grid-template-columns: 1fr; }
+  .film-group:not(.solo) .film-intro h3 { grid-row: auto; }
+  .film-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) { .film-grid { grid-template-columns: 1fr; } }
+
+.film-card { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.film-frame {
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; margin-bottom: 12px;
+  background: #0b0b0e; border: 1px solid rgba(255,255,255,.12);
+  transition: border-color .5s, box-shadow .6s var(--ease);
+}
+.film-frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.82); transform: scale(1.01); transition: transform 1.2s var(--ease), filter .6s; }
+/* a soft lens fall-off over every poster */
+.film-frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 90px 10px rgba(0,0,0,.65); pointer-events: none; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; }
+.play svg { width: 64px; height: 64px; transition: transform .5s var(--ease); }
+.play circle { fill: rgba(0,0,0,.45); stroke: var(--peacock); stroke-width: 1.5; transition: fill .4s; }
+.play path { fill: var(--white); transition: fill .4s; }
+.feature .play svg { width: 84px; height: 84px; }
+.film-length, .film-sound {
+  position: absolute; z-index: 1; bottom: 12px; font-size: .85rem; font-weight: 500;
+  background: rgba(0,0,0,.6); border-radius: 999px; padding: 3px 10px; backdrop-filter: blur(4px);
+}
+.film-length { right: 12px; }
+.film-sound { left: 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--peacock); }
+.film-sound svg, .film-note svg { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.film-sound svg { width: 16px; height: 16px; }
+.film-sound svg path:first-child, .film-note svg path:first-child { fill: currentColor; }
+.film-title { font-family: var(--display); font-weight: var(--dw); font-size: 1.45rem; line-height: 1.2; }
+.feature .film-title { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.film-kind { color: rgba(255,255,255,.62); font-size: .98rem; }
+.film-card:hover .film-frame, .film-card:focus-visible .film-frame { border-color: color-mix(in srgb, var(--peacock) 70%, transparent); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--peacock) 60%, transparent); }
+.film-card:hover img, .film-card:focus-visible img { transform: scale(1.06); filter: saturate(1) brightness(1); }
+.film-card:hover .play svg, .film-card:focus-visible .play svg { transform: scale(1.08); }
+.film-card:hover .play circle, .film-card:focus-visible .play circle { fill: var(--peacock); }
+.film-card:hover .play path, .film-card:focus-visible .play path { fill: var(--black); }
+
+/* the theater: lights down, film up */
+.theater {
+  border: 0; padding: 0; background: transparent; color: var(--white);
+  width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); overflow: visible;
+}
+.theater::backdrop { background: rgba(0, 0, 0, .97); }
+.theater[open] { animation: lightsDown .9s var(--ease); }
+@keyframes lightsDown { from { opacity: 0; transform: scale(.97); } }
+.theater-inner { position: relative; }
+.theater .dialog-close { top: -56px; right: 0; color: var(--white); border-color: rgba(255,255,255,.5); }
+.theater .dialog-close:hover { background: var(--white); color: var(--black); }
+.screen { background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 0 120px color-mix(in srgb, var(--peacock) 18%, transparent); }
+.screen video { display: block; width: 100%; max-height: calc(100vh - 200px); background: #000; }
+.theater-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 18px 2px 0; }
+.theater-meta h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.theater-meta p { margin: 0; color: rgba(255,255,255,.7); }
+.theater-meta .theater-group { flex-basis: 100%; color: var(--peacock); font-size: .95rem; }
+.theater-length { font-size: .85rem; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 2px 10px; color: rgba(255,255,255,.8); }
+@media (max-width: 600px) { .theater .dialog-close { top: -52px; } }
+
 /* ---------- who I work with ---------- */
 .people-tabs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
 .people-list { display: flex; flex-direction: column; position: sticky; top: calc(var(--header-h) + 24px); border-top: 1px solid var(--line); }
