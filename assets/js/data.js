@@ -105,10 +105,17 @@ const PORTFOLIO = [
   {
     id: "top-hat",
     client: "Top Hat: A Cigar League",
-    services: ["copywriting", "brand"],
-    role: "Brand voice and copy",
-    summary: "A voice as smooth as the product, for a league built on good company.",
-    did: ["Shaped the league's brand voice", "Wrote copy for promotion and membership", "Created content for events"]
+    services: ["brand", "copywriting"],
+    role: "Brand development and copywriting",
+    summary: "A brand and website voice as smooth as the product, for an Indianapolis cigar league built on good company.",
+    did: [
+      "Developed the league's brand voice, personality and values",
+      "Wrote the website copy, from the slow-burn story to the pairing guide",
+      "Crafted the membership invitation that builds the waitlist"
+    ],
+    // A client with a logo and a live site shows both on its card and in its details.
+    logo: "assets/clients/top-hat-logo.webp",
+    link: { url: "https://tophat.revieweditmelo.com/", label: "Visit the Top Hat site" }
   },
   {
     id: "yaa-podcast",

@@ -525,13 +525,16 @@ function initPortfolio() {
     used.map((s) => `<button type="button" data-filter="${s.id}" aria-pressed="false">${s.name}</button>`).join("");
 
   grid.innerHTML = PORTFOLIO.map((p) => {
-    const tone = serviceById[p.services[0]].tone;
+    const tone = p.logo ? "black" : serviceById[p.services[0]].tone;
+    const art = p.logo
+      ? `<img class="work-logo" src="${p.logo}" alt="${p.client} logo" loading="lazy">`
+      : `<svg viewBox="${PEACOCK_VIEWBOX}" aria-hidden="true" class="stage open">${peacockArt({ bird: false, rows: 2 })}</svg>`;
     return `
       <article class="work-card" data-services="${p.services.join(" ")}" id="${p.id}">
         <button type="button" data-open="${p.id}" aria-haspopup="dialog">
-          <div class="work-art" data-tone="${tone}">
-            <svg viewBox="${PEACOCK_VIEWBOX}" aria-hidden="true" class="stage open">${peacockArt({ bird: false, rows: 2 })}</svg>
-            <span class="soon">Photos coming soon</span>
+          <div class="work-art${p.logo ? " has-logo" : ""}" data-tone="${tone}">
+            ${art}
+            <span class="soon">${p.link ? "Live site" : "Photos coming soon"}</span>
           </div>
           <div class="work-meta">
             <h3>${p.client}</h3>
@@ -563,10 +566,14 @@ function initPortfolio() {
   function openWork(id, x, y) {
     const p = PORTFOLIO.find((w) => w.id === id);
     if (!p) return;
-    const tone = serviceById[p.services[0]].tone;
+    const tone = p.logo ? "black" : serviceById[p.services[0]].tone;
+    const live = p.link
+      ? `<a class="btn btn-peacock" href="${p.link.url}" target="_blank" rel="noopener">${p.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>`
+      : "";
     dialog.innerHTML = `
-      <div class="dialog-top" data-tone="${tone}">
+      <div class="dialog-top${p.logo ? " has-logo" : ""}" data-tone="${tone}">
         <button class="dialog-close" type="button" aria-label="Close">×</button>
+        ${p.logo ? `<img class="dialog-logo" src="${p.logo}" alt="">` : ""}
         <h2 id="work-title">${p.client}</h2>
         <p class="verb">${p.subtitle ? p.subtitle + ". " : ""}${p.role}</p>
       </div>
@@ -582,8 +589,8 @@ function initPortfolio() {
             <div class="tags">${p.services.map((s) => `<a href="${serviceHref(serviceById[s])}">${serviceById[s].name}</a>`).join("")}</div>
           </div>
         </div>
-        <p class="note">The full case study, with photos and results, is on its way.</p>
-        <div class="dialog-actions"><a class="btn btn-black" href="contact.html?service=${p.services[0]}">Start something like this</a></div>
+        <p class="note">${p.link ? "See the brand and the copy live on the website." : "The full case study, with photos and results, is on its way."}</p>
+        <div class="dialog-actions">${live}<a class="btn btn-black" href="contact.html?service=${p.services[0]}">Start something like this</a></div>
       </div>`;
     dialog.setAttribute("aria-labelledby", "work-title");
     if (!dialog.open) dialog.showModal();
