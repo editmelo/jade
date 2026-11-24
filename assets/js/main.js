@@ -176,11 +176,13 @@ const NAV = [
   ["index.html#services", "Services"],
   ["color-jade.html", "The Color Jade Productions"],
   ["portfolio.html", "Portfolio"],
+  ["articles.html", "Articles"],
   ["work-with-jade.html", "Who I work with"]
 ];
 
 function renderChrome() {
-  const here = currentPage();
+  // A single article lights up "Articles" in the nav.
+  const here = currentPage().startsWith("article-") ? "articles.html" : currentPage();
   const header = $("#site-header");
   if (header) {
     header.className = "site-header";
@@ -305,6 +307,7 @@ function openService(id, x, y) {
       <div class="dialog-actions">
         <a class="btn btn-black" href="contact.html?service=${s.id}">Start a ${s.name.toLowerCase()} project</a>
         <a class="btn" href="portfolio.html?service=${s.id}">See related work</a>
+        ${s.more ? `<a class="btn" href="${s.more.href}">${s.more.label}</a>` : ""}
       </div>
     </div>`;
   dialog.setAttribute("aria-labelledby", "service-title");
@@ -525,16 +528,18 @@ function initPortfolio() {
     used.map((s) => `<button type="button" data-filter="${s.id}" aria-pressed="false">${s.name}</button>`).join("");
 
   grid.innerHTML = PORTFOLIO.map((p) => {
-    const tone = p.logo ? "black" : serviceById[p.services[0]].tone;
-    const art = p.logo
+    const tone = p.logo || p.photo ? "black" : serviceById[p.services[0]].tone;
+    const art = p.photo
+      ? `<img class="work-photo" src="${p.photo}" alt="" loading="lazy">`
+      : p.logo
       ? `<img class="work-logo" src="${p.logo}" alt="${p.client} logo" loading="lazy">`
       : `<svg viewBox="${PEACOCK_VIEWBOX}" aria-hidden="true" class="stage open">${peacockArt({ bird: false, rows: 2 })}</svg>`;
     return `
       <article class="work-card" data-services="${p.services.join(" ")}" id="${p.id}">
         <button type="button" data-open="${p.id}" aria-haspopup="dialog">
-          <div class="work-art${p.logo ? " has-logo" : ""}" data-tone="${tone}">
+          <div class="work-art${p.logo ? " has-logo" : ""}${p.photo ? " has-photo" : ""}" data-tone="${tone}">
             ${art}
-            <span class="soon">${p.link ? "Live site" : "Photos coming soon"}</span>
+            <span class="soon">${p.tag || (p.link ? "Live site" : "Photos coming soon")}</span>
           </div>
           <div class="work-meta">
             <h3>${p.client}</h3>
@@ -566,10 +571,14 @@ function initPortfolio() {
   function openWork(id, x, y) {
     const p = PORTFOLIO.find((w) => w.id === id);
     if (!p) return;
-    const tone = p.logo ? "black" : serviceById[p.services[0]].tone;
-    const live = p.link
+    const tone = p.logo || p.photo ? "black" : serviceById[p.services[0]].tone;
+    // Outside sites open in a new tab; pages on this site open in place.
+    const external = p.link && /^https?:/.test(p.link.url);
+    const live = !p.link
+      ? ""
+      : external
       ? `<a class="btn btn-peacock" href="${p.link.url}" target="_blank" rel="noopener">${p.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>`
-      : "";
+      : `<a class="btn btn-peacock" href="${p.link.url}">${p.link.label}</a>`;
     dialog.innerHTML = `
       <div class="dialog-top${p.logo ? " has-logo" : ""}" data-tone="${tone}">
         <button class="dialog-close" type="button" aria-label="Close">×</button>
@@ -589,7 +598,7 @@ function initPortfolio() {
             <div class="tags">${p.services.map((s) => `<a href="${serviceHref(serviceById[s])}">${serviceById[s].name}</a>`).join("")}</div>
           </div>
         </div>
-        <p class="note">${p.link ? "See the brand and the copy live on the website." : "The full case study, with photos and results, is on its way."}</p>
+        <p class="note">${p.note || (p.link ? "See the brand and the copy live on the website." : "The full case study, with photos and results, is on its way.")}</p>
         <div class="dialog-actions">${live}<a class="btn btn-black" href="contact.html?service=${p.services[0]}">Start something like this</a></div>
       </div>`;
     dialog.setAttribute("aria-labelledby", "work-title");
@@ -934,6 +943,42 @@ function initFontTester() {
 
 /* ---------- scroll like a film ---------- */
 // Every section after the first fades up from black, like a cut.
+/* ---------- articles ---------- */
+function initArticles() {
+  const list = $("#article-list");
+  if (!list) return;
+  list.innerHTML = ARTICLES.map((a) => `
+    <a class="article-card" href="${a.href}">
+      <div class="article-card-img"><img src="${a.image}" alt="${a.imageAlt}" loading="lazy"></div>
+      <div class="article-card-copy">
+        <p class="article-kicker">${a.kind}<span aria-hidden="true">/</span><time datetime="${a.date}">${a.dateLabel}</time></p>
+        <h2>${a.title}${a.subtitle ? `<span class="visually-hidden"> — </span> <span class="article-sub">${a.subtitle}</span>` : ""}</h2>
+        <p class="article-excerpt">${a.excerpt}</p>
+        <p class="article-meta"><span>${a.minutes} min read</span><span class="read-link">Read the article <span aria-hidden="true">→</span></span></p>
+      </div>
+    </a>`).join("");
+}
+
+// A thin peacock line across the top that fills as you read.
+function initReadProgress() {
+  const bar = $(".read-progress span");
+  const body = $(".article-body");
+  if (!bar || !body) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = body.getBoundingClientRect();
+    const total = r.height - innerHeight * 0.6;
+    const done = Math.min(1, Math.max(0, (innerHeight * 0.4 - r.top) / total));
+    bar.style.transform = `scaleX(${done})`;
+  };
+  addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
+
 function initScenes() {
   const scenes = $$("#main > section").slice(1);
   if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -962,6 +1007,8 @@ decorate();
 initPortfolio();
 initFilms();
 initFilmTeaser();
+initArticles();
+initReadProgress();
 initPeople();
 initTimeline();
 initSleep();

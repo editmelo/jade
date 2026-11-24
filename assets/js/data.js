@@ -30,7 +30,8 @@ const SERVICES = [
     about:
       "Every brand, founder and cause has a story nobody has told well yet. I research, interview and write it so people read to the last line, whether it's an origin story, a feature or an article with your name on top.",
     gets: ["Brand and founder origin stories", "Articles, features and blog posts", "Ghostwritten thought leadership", "Scripts for video, podcast and stage"],
-    goodFor: "Founders, experts, public figures and organizations with a story worth telling."
+    goodFor: "Founders, experts, public figures and organizations with a story worth telling.",
+    more: { href: "articles.html", label: "Read my articles" }
   },
   {
     id: "strategy",
@@ -100,7 +101,11 @@ const PORTFOLIO = [
     services: ["storytelling", "strategy"],
     role: "Articles and content strategy",
     summary: "Articles written in Sean's voice, backed by a content plan that keeps them coming.",
-    did: ["Wrote articles in Sean's voice", "Built the content strategy behind them", "Planned topics and publishing rhythm"]
+    did: ["Wrote articles in Sean's voice", "Built the content strategy behind them", "Planned topics and publishing rhythm"],
+    photo: "assets/articles/sean-tucker.jpg",
+    tag: "Read the profile",
+    note: "Read my profile of Sean, <em>A Man of Many Layers</em>, published November 2026.",
+    link: { url: "article-sean-tucker.html", label: "Read the article" }
   },
   {
     id: "top-hat",
@@ -165,6 +170,24 @@ const PORTFOLIO = [
     role: "Storytelling and articles",
     summary: "Telling the human story behind a public office with care and clarity.",
     did: ["Narrative writing", "Articles and features", "Public-facing messaging"]
+  }
+];
+
+// Jade's published articles, newest first. Each one has its own page (href).
+// To add one: make a copy of article-sean-tucker.html, then add an entry here.
+const ARTICLES = [
+  {
+    id: "sean-tucker",
+    href: "article-sean-tucker.html",
+    kind: "Profile",
+    title: "A Man of Many Layers, Creatively Marking His Spot in the Lights",
+    subtitle: "This Is Sean Tucker",
+    date: "2026-11-18",
+    dateLabel: "November 18, 2026",
+    minutes: 8,
+    image: "assets/articles/sean-tucker.jpg",
+    imageAlt: "Sean Tucker in a black shirt, resting his chin on his hand",
+    excerpt: "From the start, Tucker knew he was destined for greatness. He was determined to prove that his strong-willed personality, and his refusal to be ordinary would take him beyond the horizon than what people would say he would go."
   }
 ];
 
