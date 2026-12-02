@@ -32,7 +32,7 @@ const SERVICES = [
       "Every person, brand, and idea has a story worth telling. I develop original written pieces, editorial features, personal introductions, and articles that capture individuality, highlight perspectives, and bring stories to life through words.",
     gets: ["Brand and founder origin stories", "Articles, features and blog posts", "Ghostwritten thought leadership", "Scripts for video, podcast and stage"],
     goodFor: "Founders, experts, public figures and organizations with a story worth telling.",
-    more: { href: "articles.html", label: "Read my articles" }
+    more: { href: "/articles", label: "Read my articles" }
   },
   {
     id: "strategy",
@@ -92,7 +92,7 @@ const SERVICES = [
 ];
 
 // Production work lives on its own page but can still tag portfolio pieces.
-const PRODUCTION = { id: "production", name: "The Color Jade Productions", tone: "jade", link: "color-jade.html" };
+const PRODUCTION = { id: "production", name: "The Color Jade Productions", tone: "jade", link: "/color-jade" };
 
 // TODO: confirm the services, descriptions and years for each client with Jade.
 const PORTFOLIO = [
@@ -106,7 +106,7 @@ const PORTFOLIO = [
     photo: "assets/articles/sean-tucker.jpg",
     tag: "Read the profile",
     note: "Read my profile of Sean, <em>A Man of Many Layers</em>, published November 2026.",
-    link: { url: "article-sean-tucker.html", label: "Read the article" }
+    link: { url: "/article-sean-tucker", label: "Read the article" }
   },
   {
     id: "top-hat",
@@ -185,7 +185,7 @@ const PORTFOLIO = [
 const ARTICLES = [
   {
     id: "sean-tucker",
-    href: "article-sean-tucker.html",
+    href: "/article-sean-tucker",
     kind: "Profile",
     title: "A Man of Many Layers, Creatively Marking His Spot in the Lights",
     subtitle: "This Is Sean Tucker",

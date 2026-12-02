@@ -8,14 +8,18 @@ const canHover = window.matchMedia("(hover: hover)").matches;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const serviceById = Object.fromEntries([...SERVICES, PRODUCTION].map((s) => [s.id, s]));
-const currentPage = () => location.pathname.split("/").pop() || "index.html";
+// The page's clean address: "/" for home, "/about" for about.html, and so on.
+const currentPage = () => {
+  const name = location.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "");
+  return name && name !== "index" ? `/${name}` : "/";
+};
 const store = {
   get(k, s = sessionStorage) { try { return s.getItem(k); } catch { return null; } },
   set(k, v, s = sessionStorage) { try { s.setItem(k, v); } catch {} },
   del(k, s = sessionStorage) { try { s.removeItem(k); } catch {} }
 };
 // Where a service "lives": production has its own page, the rest open on the home page.
-const serviceHref = (s) => s.link || `index.html?service=${s.id}#services`;
+const serviceHref = (s) => s.link || `/?service=${s.id}#services`;
 
 /* ---------- fonts: try pairings from fonts.html ---------- */
 function applyFont() {
@@ -172,27 +176,27 @@ function logoMark() {
 
 /* ---------- shared header + footer ---------- */
 const NAV = [
-  ["about.html", "About"],
-  ["index.html#services", "Services"],
-  ["color-jade.html", "The Color Jade Productions"],
-  ["portfolio.html", "Portfolio"],
-  ["articles.html", "Articles"],
-  ["work-with-jade.html", "Who I work with"]
+  ["/about", "About"],
+  ["/#services", "Services"],
+  ["/color-jade", "The Color Jade Productions"],
+  ["/portfolio", "Portfolio"],
+  ["/articles", "Articles"],
+  ["/work-with-jade", "Who I work with"]
 ];
 
 function renderChrome() {
   // A single article lights up "Articles" in the nav.
-  const here = currentPage().startsWith("article-") ? "articles.html" : currentPage();
+  const here = currentPage().startsWith("/article-") ? "/articles" : currentPage();
   const header = $("#site-header");
   if (header) {
     header.className = "site-header";
     header.innerHTML = `
       <div class="wrap">
-        <a class="logo" href="index.html" aria-label="Jade, home">${logoMark()}<span class="logo-word">Jade</span></a>
+        <a class="logo" href="/" aria-label="Jade, home">${logoMark()}<span class="logo-word">Jade</span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav class="nav" id="site-nav" aria-label="Main">
           ${NAV.map(([href, label]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
-          <a class="nav-cta" href="contact.html"${here === "contact.html" ? ' aria-current="page"' : ""}>Let's talk</a>
+          <a class="nav-cta" href="/contact"${here === "/contact" ? ' aria-current="page"' : ""}>Let's talk</a>
         </nav>
       </div>`;
     const toggle = $(".menu-toggle", header);
@@ -219,17 +223,17 @@ function renderChrome() {
         <div class="footer-top">
           <div>
             <p class="footer-big">Got a story that <em>needs telling?</em></p>
-            <a class="btn btn-peacock" href="contact.html">Let's talk</a>
+            <a class="btn btn-peacock" href="/contact">Let's talk</a>
           </div>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             ${NAV.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}
-            <li><a href="contact.html">Let's talk</a></li>
+            <li><a href="/contact">Let's talk</a></li>
           </ul>
         </div>
         <div class="footer-bottom">
           <span>© ${new Date().getFullYear()} Jade and The Color Jade Productions</span>
-          <a href="fonts.html">Font tester</a>
+          <a href="/fonts">Font tester</a>
         </div>
       </div>`;
   }
@@ -305,8 +309,8 @@ function openService(id, x, y) {
       </div>
       ${steps}
       <div class="dialog-actions">
-        <a class="btn btn-black" href="contact.html?service=${s.id}">Start a ${s.name.toLowerCase()} project</a>
-        <a class="btn" href="portfolio.html?service=${s.id}">See related work</a>
+        <a class="btn btn-black" href="/contact?service=${s.id}">Start a ${s.name.toLowerCase()} project</a>
+        <a class="btn" href="/portfolio?service=${s.id}">See related work</a>
         ${s.more ? `<a class="btn" href="${s.more.href}">${s.more.label}</a>` : ""}
       </div>
     </div>`;
@@ -477,7 +481,7 @@ function initClients() {
   const list = $("#client-list");
   if (!list) return;
   list.innerHTML = PORTFOLIO.map(
-    (p) => `<li><a href="portfolio.html#${p.id}"><span class="c-name">${p.client}</span><span class="c-role">${p.role}</span></a></li>`
+    (p) => `<li><a href="/portfolio#${p.id}"><span class="c-name">${p.client}</span><span class="c-role">${p.role}</span></a></li>`
   ).join("");
 }
 
@@ -487,7 +491,7 @@ function initPeopleTeaser() {
   strip.innerHTML = PEOPLE.slice(0, 3)
     .map(
       (p) => `
-      <a href="work-with-jade.html#${p.id}" data-tone="${p.tone}">
+      <a href="/work-with-jade#${p.id}" data-tone="${p.tone}">
         <h3>${p.label}</h3>
         <p>${p.feel}</p>
         <span class="more">See how I help</span>
@@ -600,7 +604,7 @@ function initPortfolio() {
           </div>
         </div>
         <p class="note">${p.note || (p.link ? "See the brand and the copy live on the website." : "The full case study, with photos and results, is on its way.")}</p>
-        <div class="dialog-actions">${live}<a class="btn btn-black" href="contact.html?service=${p.services[0]}">Start something like this</a></div>
+        <div class="dialog-actions">${live}<a class="btn btn-black" href="/contact?service=${p.services[0]}">Start something like this</a></div>
       </div>`;
     dialog.setAttribute("aria-labelledby", "work-title");
     if (!dialog.open) dialog.showModal();
@@ -728,7 +732,7 @@ function initFilmTeaser() {
   list.innerHTML = picks.map((id) => filmCard(FILMS.find((f) => f.id === id))).join("");
   list.addEventListener("click", (e) => {
     const b = e.target.closest("[data-film]");
-    if (b) goTo(`portfolio.html#watch-${b.dataset.film}`, e.clientX, e.clientY);
+    if (b) goTo(`/portfolio#watch-${b.dataset.film}`, e.clientX, e.clientY);
   });
 }
 
@@ -771,7 +775,7 @@ function initPeople() {
         </div>
       </div>
       <p class="example">I've done this for ${p.example}.</p>
-      <a class="btn ${btn}" href="contact.html">That's me, let's talk</a>`;
+      <a class="btn ${btn}" href="/contact">That's me, let's talk</a>`;
     panel.classList.remove("in");
     void panel.offsetWidth;
     panel.classList.add("in");
@@ -939,7 +943,7 @@ function initFontTester() {
         <h2>${p.name}${p.id === current ? " (showing now)" : ""}</h2>
         <p class="names">${p.display} + ${p.sans}</p>
         <p>${p.note}</p>
-        <a class="btn ${p.id === current ? "btn-black" : ""}" href="index.html?font=${p.id}">See the site in ${p.name.toLowerCase()}</a>
+        <a class="btn ${p.id === current ? "btn-black" : ""}" href="/?font=${p.id}">See the site in ${p.name.toLowerCase()}</a>
       </div>
     </article>`
   ).join("");
