@@ -161,16 +161,22 @@ const PORTFOLIO = [
     services: ["editing", "copywriting"],
     role: "Content editing and copywriting",
     summary: "Editing and copy for a brand that's all about getting the words right.",
-    did: ["Content editing", "Copywriting", "Voice consistency across channels"]
+    did: ["Content editing", "Copywriting", "Voice consistency across channels"],
+    logo: "assets/clients/edit-me-lo-logo.png",
+    note: "Visit Edit Me Lo, the creative agency behind brand design, websites and marketing.",
+    link: { url: "https://www.editmelo.com", label: "Visit the Edit Me Lo site" }
   },
   {
     id: "madam-coroner",
     client: "Madam Coroner",
     subtitle: "Marion County Coroner",
-    services: ["storytelling"],
-    role: "Storytelling and articles",
+    services: ["storytelling", "direction"],
+    role: "Storytelling and social video, with Edit Me Lo",
     summary: "Telling the human story behind a public office with care and clarity.",
-    did: ["Narrative writing", "Articles and features", "Public-facing messaging"]
+    did: ["Narrative writing", "Articles and features", "Public-facing messaging", "Social media videos on TikTok, made with Edit Me Lo"],
+    tag: "On TikTok",
+    note: "Watch the social media videos on the Madam Coroner TikTok.",
+    link: { url: "https://www.tiktok.com/@alfarenamcginty", label: "Watch on TikTok" }
   }
 ];
 
