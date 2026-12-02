@@ -6,7 +6,8 @@
 // TODO: swap in Jade's real inbox. The contact form opens an email to this address.
 const CONTACT_EMAIL = "jade@example.com";
 
-// The six services. `tone` picks the card's hover color: peacock, purple or black.
+// The six services, in Jade's order. `about` is her own introduction to each one.
+// `tone` picks the card's hover color: peacock, purple or black.
 const SERVICES = [
   {
     id: "copywriting",
@@ -16,7 +17,7 @@ const SERVICES = [
     verb: "I write words that sell.",
     line: "Websites, launches, emails and captions that sound like you and get people to act.",
     about:
-      "Good copy sounds like you on your best day and makes the next step obvious. I write copy that's clear enough to trust and lively enough to remember.",
+      "Developing thoughtful, engaging, and purposeful written content that gives brands a voice. From brand messaging and promotional copy to creative written concepts, each piece is developed to communicate with intention and leave an impression.",
     gets: ["Website copy", "Launch and campaign copy", "Email sequences and newsletters", "Social captions and ads"],
     goodFor: "Businesses with a great offer and a website that isn't pulling its weight."
   },
@@ -28,7 +29,7 @@ const SERVICES = [
     verb: "I tell stories people finish.",
     line: "Origin stories, essays, scripts, features and ghostwritten thought leadership.",
     about:
-      "Every brand, founder and cause has a story nobody has told well yet. I research, interview and write it so people read to the last line, whether it's an origin story, a feature or an article with your name on top.",
+      "Every person, brand, and idea has a story worth telling. I develop original written pieces, editorial features, personal introductions, and articles that capture individuality, highlight perspectives, and bring stories to life through words.",
     gets: ["Brand and founder origin stories", "Articles, features and blog posts", "Ghostwritten thought leadership", "Scripts for video, podcast and stage"],
     goodFor: "Founders, experts, public figures and organizations with a story worth telling.",
     more: { href: "articles.html", label: "Read my articles" }
@@ -41,7 +42,7 @@ const SERVICES = [
     verb: "I plan what you post and why.",
     line: "A plan for what to say, where to say it and how often, so content stops being guesswork.",
     about:
-      "Posting without a plan is exhausting. I map who you're talking to, what they need to hear and a rhythm that fits your life, then hand you a plan you can actually keep.",
+      "Building the foundation behind meaningful content. From brainstorming and developing content ideas to establishing messaging, themes, and creative approaches, I create strategic content concepts that help brands communicate their vision and connect with their audiences.",
     gets: ["Audience and content audits", "Content pillars and calendars", "Channel plans for social, podcast and blog", "Repurposing systems"],
     goodFor: "Creators, podcasters and small teams who are tired of wondering what to post."
   },
@@ -53,7 +54,7 @@ const SERVICES = [
     verb: "I build brands from the name up.",
     line: "Voice, message and identity, built in a clear process so you always know where we're going.",
     about:
-      "A brand is more than a logo. It's how you sound, what you promise and why people come back. We build it together, step by step.",
+      "Developing the ideas, identity, and direction that give a brand its character. Through creative concepts, brand positioning, messaging, and identity development, I help shape brands into something recognizable, intentional, and distinct.",
     gets: ["Brand voice and messaging guide", "Naming and taglines", "Positioning and audience profile", "Launch-ready brand story"],
     goodFor: "New businesses, rebrands and organizations that have outgrown how they describe themselves.",
     process: [
@@ -72,7 +73,7 @@ const SERVICES = [
     verb: "I make good drafts great.",
     line: "Structural edits, line edits and polish for anything you've already written.",
     about:
-      "You did the hard part and wrote it. I tighten, clarify and keep your voice intact, so the final version is unmistakably yours, just sharper.",
+      "Strengthening content through thoughtful editing and refinement. From improving structure and flow to refining language, tone, and messaging, I work to ensure every piece communicates clearly while maintaining its original purpose and personality.",
     gets: ["Developmental and structural edits", "Line and copy edits", "Proofreading", "Voice consistency passes"],
     goodFor: "Writers, businesses and teams with drafts that are almost there."
   },
@@ -84,7 +85,7 @@ const SERVICES = [
     verb: "I direct the whole vibe.",
     line: "Concepts, shoots, campaigns and the look and feel that ties them together.",
     about:
-      "You bring the goal, I bring the concept. I shape the mood, the visuals, the talent and the plan, then stay on set and in the edit so what we imagined is what you get.",
+      "Transforming ideas into creative experiences. From promotional videos and photoshoots to campaign concepts and visual storytelling, I develop original creative concepts and provide direction that helps bring an idea from its initial vision to its final execution.",
     gets: ["Campaign and shoot concepts", "Mood boards and visual direction", "On-set direction", "Performance and event creative"],
     goodFor: "Brands launching something, performers with a show to sell, and creators leveling up their look."
   }
@@ -289,7 +290,9 @@ const FONT_PAIRS = [
 ];
 
 // Film and video work, shown in the screening room on portfolio.html.
-// Files live in assets/video: <id>.mp4 plus a <id>.jpg poster frame.
+// Each film has a <id>.jpg poster in assets/video. A film with `youtube` plays
+// from Jade's YouTube channel; the rest play <id>.mp4 from assets/video.
+const YOUTUBE_CHANNEL = "https://www.youtube.com/@TheColorJade";
 const FILM_GROUPS = [
   {
     id: "narrative",
@@ -323,7 +326,7 @@ const FILMS = [
   { id: "dazzling-diamonds", group: "documentary", title: "Dazzling Diamonds", kind: "Documentary", length: "8:40" },
   { id: "through-the-lens", group: "documentary", title: "Through the Lens", kind: "Documentary short", length: "1:56" },
   { id: "interview-project", group: "documentary", title: "Interview Project", kind: "A-roll interview with Shelton Dickerson", length: "5:24" },
-  { id: "audio-transformers", group: "audio", title: "Transformers", kind: "Original sound design", length: "2:05" },
-  { id: "audio-incredibles-2", group: "audio", title: "The Incredibles II", kind: "Original sound design: Jack-Jack vs. the raccoon", length: "1:05" },
-  { id: "audio-wall-e", group: "audio", title: "WALL-E", kind: "Original sound design: the opening", length: "1:24" }
+  { id: "audio-transformers", group: "audio", title: "Transformers", kind: "Original sound design", length: "2:05", youtube: "SxCO3wpTmIY" },
+  { id: "audio-incredibles-2", group: "audio", title: "The Incredibles II", kind: "Original sound design: Jack-Jack vs. the raccoon", length: "1:05", youtube: "_HvU3bBVUV4" },
+  { id: "audio-wall-e", group: "audio", title: "WALL-E", kind: "Original sound design: the opening", length: "1:24", youtube: "G7kwc5pYbyQ" }
 ];

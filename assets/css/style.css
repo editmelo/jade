@@ -357,7 +357,8 @@ p { margin: 0 0 1em; max-width: 64ch; }
   transition: opacity .6s, transform .9s var(--ease), filter .6s;
 }
 .service-card .s-name { font-family: var(--display); font-weight: var(--dw); font-size: 1.75rem; line-height: 1.12; max-width: 12ch; }
-.service-card .s-line { color: rgba(255,255,255,.64); font-size: 1rem; margin: 0; max-width: 34ch; }
+.service-card .s-line { color: rgba(255,255,255,.7); font-size: 1rem; line-height: 1.6; margin: 0; max-width: 38ch; }
+.service-card .s-num { font-family: var(--display); font-weight: var(--dw); font-size: .95rem; letter-spacing: .12em; color: var(--glow); }
 .service-card .s-more { padding-top: 8px; font-weight: 600; font-size: .95rem; color: var(--glow); }
 .service-card:hover, .service-card:focus-visible {
   border-color: color-mix(in srgb, var(--glow) 70%, transparent); transform: translateY(-6px);
@@ -609,6 +610,10 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .theater .dialog-close:hover { background: var(--white); color: var(--black); }
 .screen { background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 0 120px color-mix(in srgb, var(--peacock) 18%, transparent); }
 .screen video { display: block; width: 100%; max-height: calc(100vh - 200px); background: #000; }
+.screen.yt { aspect-ratio: 16 / 9; max-height: calc(100vh - 200px); margin: 0 auto; max-width: calc((100vh - 200px) * 16 / 9); }
+.screen.yt iframe { display: block; width: 100%; height: 100%; border: 0; }
+.theater-meta .theater-group a { color: var(--white); margin-left: 12px; font-weight: 600; }
+.film-channel { display: flex; justify-content: center; margin: clamp(40px, 6vw, 72px) auto 0; max-width: none; }
 .theater-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 18px 2px 0; }
 .theater-meta h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
 .theater-meta p { margin: 0; color: rgba(255,255,255,.7); }

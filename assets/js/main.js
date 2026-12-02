@@ -450,12 +450,13 @@ function initServiceGrid() {
   const grid = $("#service-grid");
   if (!grid) return;
   grid.innerHTML = SERVICES.map(
-    (s) => `
+    (s, i) => `
     <li>
       <button class="service-card" type="button" data-tone="${s.tone}" data-open="${s.id}" aria-haspopup="dialog">
         <svg class="card-feather" viewBox="-75 -275 150 285" aria-hidden="true">${featherMarkup(260, 1.2)}</svg>
+        <span class="s-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
         <span class="s-name">${s.name}</span>
-        <span class="s-line">${s.line}</span>
+        <span class="s-line">${s.about}</span>
         <span class="s-more">See the details</span>
       </button>
     </li>`
@@ -663,7 +664,8 @@ function initFilms() {
       return `<div class="film-group solo" id="film-${g.id}">${intro}<ul class="film-grid">${filmCard(films[0], true)}</ul></div>`;
     }
     return `<div class="film-group" id="film-${g.id}">${intro}<ul class="film-grid">${films.map((f) => filmCard(f)).join("")}</ul></div>`;
-  }).join("");
+  }).join("") +
+    `<p class="film-channel"><a class="btn btn-peacock" href="${YOUTUBE_CHANNEL}" target="_blank" rel="noopener">More on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></p>`;
 
   function play(id) {
     const f = FILMS.find((x) => x.id === id);
@@ -672,22 +674,23 @@ function initFilms() {
     theater.innerHTML = `
       <div class="theater-inner">
         <button class="dialog-close" type="button" aria-label="Close">×</button>
-        <div class="screen">
-          <video controls playsinline preload="auto" poster="assets/video/${f.id}.jpg" aria-label="${f.title}">
+        <div class="screen${f.youtube ? " yt" : ""}">${f.youtube
+          ? `<iframe src="https://www.youtube-nocookie.com/embed/${f.youtube}?autoplay=1&rel=0&playsinline=1" title="${f.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+          : `<video controls playsinline preload="auto" poster="assets/video/${f.id}.jpg" aria-label="${f.title}">
             <source src="assets/video/${f.id}.mp4" type="video/mp4">
-          </video>
+          </video>`}
         </div>
         <div class="theater-meta">
           <h2 id="theater-title">${f.title}</h2>
           <span class="theater-length">${f.length}</span>
           <p>${f.kind}${f.credit ? `. ${f.credit}` : ""}</p>
-          <p class="theater-group">${group.title}</p>
+          <p class="theater-group">${group.title}${f.youtube ? ` <a href="https://www.youtube.com/watch?v=${f.youtube}" target="_blank" rel="noopener">Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}</p>
         </div>
       </div>`;
     if (!theater.open) theater.showModal();
     $(".dialog-close", theater).addEventListener("click", () => theater.close());
     // browsers may block sound-on autoplay; the controls are right there if so
-    $("video", theater).play().catch(() => {});
+    $("video", theater)?.play().catch(() => {});
   }
 
   root.addEventListener("click", (e) => {
@@ -699,6 +702,7 @@ function initFilms() {
   });
   theater.addEventListener("close", () => {
     // stop playback and the download when the theater closes
+    $("iframe", theater)?.remove();
     const v = $("video", theater);
     if (v) {
       v.pause();
